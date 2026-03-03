@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
+import Link from "next/link";
 import {
   Car,
   Mail,
@@ -57,6 +58,7 @@ export default function Home() {
       websocketHost: wsHost,
       contextData: {
         email: email,
+        current_date_time: new Date().toISOString(),
       },
       onCallStateChange: (isActive: boolean) => {
         setCallStatus(isActive ? "active" : "ended");
@@ -111,6 +113,12 @@ export default function Home() {
           </div>
           <span className="text-lg font-bold tracking-tight">CarKhareedo</span>
         </div>
+        <Link
+          href="/leads"
+          className="text-sm font-medium text-zinc-400 transition-colors hover:text-zinc-200"
+        >
+          View Leads
+        </Link>
       </header>
 
       {/* Main content */}
