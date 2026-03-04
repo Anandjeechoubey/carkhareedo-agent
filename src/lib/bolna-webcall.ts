@@ -53,7 +53,8 @@ export class BolnaWebCalling {
   private audioOutputContext: AudioContext;
 
   private CHUNK: number;
-  private RATE = 16000;
+  private INPUT_RATE = 16000;
+  private OUTPUT_RATE = 24000;
   private CHANNELS = 1;
   private outputAudioQueue = new Queue();
 
@@ -101,7 +102,7 @@ export class BolnaWebCalling {
         const audioBuffer = this.audioOutputContext.createBuffer(
           1,
           float32Array.length,
-          this.RATE
+          this.OUTPUT_RATE
         );
         audioBuffer.getChannelData(0).set(float32Array);
 
@@ -228,7 +229,7 @@ export class BolnaWebCalling {
 
     const constraints = {
       audio: {
-        sampleRate: this.RATE,
+        sampleRate: this.INPUT_RATE,
         channelCount: this.CHANNELS,
       },
       video: false,
@@ -265,7 +266,7 @@ export class BolnaWebCalling {
         this.websocket = ws;
 
         const audioContext = new window.AudioContext({
-          sampleRate: this.RATE,
+          sampleRate: this.INPUT_RATE,
         });
 
         const source = audioContext.createMediaStreamSource(stream);

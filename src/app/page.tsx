@@ -147,7 +147,7 @@ export default function Home() {
               className="flex w-full max-w-sm flex-col gap-3"
             >
               <div className="group relative">
-                <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-500 transition-colors group-focus-within:text-blue-400" />
+                <Mail className="absolute left-4 z-10 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-500 transition-colors group-focus-within:text-blue-400" />
                 <input
                   type="email"
                   value={email}

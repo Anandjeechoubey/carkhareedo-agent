@@ -289,6 +289,7 @@ export default function LeadsPage() {
 
         {!loading && !error && leads.length > 0 && (
           <div className="flex flex-col gap-5">
+            <p className="text-sm text-gray-400">*** It takes a few seconds to update the latest records, if you don't find the most recent call lead, wait for 5-10s and refresh!</p>
             {leads.map((lead) => (
               <div
                 key={lead._id}
